@@ -22,12 +22,18 @@ const auth = new GoogleAuth({
  * POST /v1/gemini/:model:generateContent
  *   :model = e.g. gemini-2.0-flash-001, gemini-2.5-pro
  */
+const SAFE_MODEL_RE = /^[a-z0-9][-a-z0-9.]*$/i;
+
 geminiRouter.post("/:model\\:generateContent", async (req: AuthedRequest, res) => {
   if (!PROJECT) {
     res.status(503).json({ error: "gcp_project_not_configured" });
     return;
   }
   const model = req.params.model;
+  if (!SAFE_MODEL_RE.test(model)) {
+    res.status(400).json({ error: "invalid_model_name" });
+    return;
+  }
   const url =
     `https://${REGION}-aiplatform.googleapis.com/v1/projects/${PROJECT}` +
     `/locations/${REGION}/publishers/google/models/${model}:generateContent`;
