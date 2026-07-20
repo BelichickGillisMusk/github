@@ -68,7 +68,7 @@ npm run lint                    # tsc --noEmit
 GitHub Actions, all using `cloudflare/wrangler-action@v3` + `CLOUDFLARE_API_TOKEN`:
 
 - **`sites/` registry** → `.github/workflows/deploy-sites.yml`. Builds from `sites.json` and deploys **every** site via a matrix on push to `main`/`master`/`claude/**` (path `sites/**`). Add a site to `sites.json` and it deploys automatically — no workflow edits. Also runnable manually (Actions → "Deploy Silverback Sites" → pick a site or ALL).
-- **Older `workers/*`** → one workflow each: `deploy-silverbackai.yml`, `deploy-silverbackai-toolkit.yml`, `deploy-security-silverbackai.yml`, `deploy-portfolio-showcase.yml`, `deploy-stockton-worker.yml`, `deploy-norcalcarbmobile.yml`. Path-scoped to that worker's dir.
+- **Hand-written `workers/*`** → one workflow each: `deploy-silverbackai.yml`, `deploy-silverbackai-toolkit.yml`, `deploy-security-silverbackai.yml`, `deploy-portfolio-showcase.yml`, `deploy-norcalcarbmobile.yml`. Path-scoped to that worker's dir. (No separate Stockton workflow — Stockton is `sites/dist/cleantruckcheck-stockton` via `deploy-sites.yml`. See `sites/WORKER_URL_MAP.md`.)
 - **`silverback-ai-studio`** → Google Cloud Run, out-of-band (not in this repo).
 - New CARB/brochure-site custom domains need a **one-time** manual DNS + worker-route step in the Cloudflare dashboard.
 

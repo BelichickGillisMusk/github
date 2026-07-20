@@ -122,11 +122,14 @@ This is the **brochure-site migration playbook**. Use it for things like Chick B
 5. **Always rebuild and commit before pushing** — `node sites/build.mjs` must succeed
 6. **One commit per logical change** so blame is meaningful
 7. **Chatbot guardrails are non-negotiable** — every chatbot must refuse off-topic questions and always surface the site's own contact info, never a third-party (like CARB's) unless the user literally asks for it by name
+8. **One URL → one Worker** — never attach the same hostname to two workers. Keep `sites/WORKER_URL_MAP.md` updated. Do not recreate deleted legacy workers (e.g. `workers/cleantruckcheckstockton` — use generated `cleantruckcheck-stockton` only)
+
 
 ## When in doubt
 
 - The user is `belichickgillismusk` on GitHub
 - The Cloudflare account is "Silverbackai Agency"
 - Read `sites/README.md` in the repo for the project-specific quick reference
+- Read `sites/WORKER_URL_MAP.md` for the canonical hostname ↔ worker inventory
 - Read `CLAUDE.md` at the repo root for the architecture overview
 - If the user says "the [city] site is broken", they mean the file `sites/sites.json` entry with that `city` — go there first, fix the field, rebuild, push
