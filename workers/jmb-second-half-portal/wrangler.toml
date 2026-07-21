@@ -1,0 +1,17 @@
+name = "jmb-second-half-portal"
+main = "worker.js"
+compatibility_date = "2026-03-01"
+account_id = "bafa242dd95d3fdce72540d20accd0a2"
+
+# Bundle portal.html as a string import.
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+# workers.dev preview URL after first deploy:
+#   https://jmb-second-half-portal.silverbackai.workers.dev/
+# Optional custom domain (uncomment + attach DNS when ready):
+# routes = [
+#   { pattern = "jmb-portal.silverbackai.agency", custom_domain = true }
+# ]

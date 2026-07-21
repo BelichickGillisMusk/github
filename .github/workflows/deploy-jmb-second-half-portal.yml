@@ -1,0 +1,23 @@
+name: Deploy JMB Second-Half Portal to Cloudflare
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'workers/jmb-second-half-portal/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy jmb-second-half-portal
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: bafa242dd95d3fdce72540d20accd0a2
+          workingDirectory: workers/jmb-second-half-portal
+          command: deploy
