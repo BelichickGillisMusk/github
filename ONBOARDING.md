@@ -72,6 +72,10 @@ GitHub Actions, all using `cloudflare/wrangler-action@v3` + `CLOUDFLARE_API_TOKE
 - **`silverback-ai-studio`** → Google Cloud Run, out-of-band (not in this repo).
 - New CARB/brochure-site custom domains need a **one-time** manual DNS + worker-route step in the Cloudflare dashboard.
 
+## Active project plans
+
+- **NorCal CARB Mobile dual-facing app (Google ecosystem)** — original brief and implementation plan live in `docs/norcalcarb-google-dual-app/` (`BRIEF.md` + `IMPLEMENTATION_PLAN.md`). Public intake/attribution/redirect app on Firebase + internal AppSheet admin portal with Gemini/Vertex AI. Read these before doing any NorCal CARB Mobile app work.
+
 ## Golden rules
 
 1. Develop on a `claude/*` branch; commit with clear messages; push with `git push -u origin <branch>`.
