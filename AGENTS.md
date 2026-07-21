@@ -9,7 +9,8 @@ Guidance for AI agents working in this repository.
 - **Root `package.json`** exists but only holds repo automation scripts (`setup:hermes`, `check`) and has **no dependencies** — `npm install` at the root is a no-op. Real dependencies live per-app.
 - **Two Node apps have real npm dependencies** (need `npm install`): `workers/silverback-ai-studio/` (React + Express + Vite) and `the-unit/api/` (`gumption-api`, a Cloud Run Express/TypeScript proxy with `npm run typecheck` + `npm run test:boot`).
 - **CARB / law brochure sites** — edit `sites/sites.json` and `sites/templates/*.html`, then run `node sites/build.mjs`. Never hand-edit `sites/dist/` (regenerated output, but committed so workers can be previewed without rebuilding).
-- **Legacy inline workers** — `workers/silverbackai`, `security-silverbackai`, `portfolio-showcase`, `norcalcarbmobile`, etc. each have their own `wrangler.toml` and need no `npm install` (run via `npx wrangler@4`).
+- **Hand-written Workers** — `workers/silverbackai`, `security-silverbackai`, `portfolio-showcase`, `norcalcarbmobile`, etc. each have their own `wrangler.toml` and need no `npm install` (run via `npx wrangler@4`).
+- **One URL → one Worker** — never bind the same hostname to two workers. Canonical map: `sites/WORKER_URL_MAP.md`. Stockton is `cleantruckcheck-stockton` only (not the deleted legacy `cleantruckcheckstockton`).
 
 ### After pulling changes
 
@@ -74,3 +75,5 @@ Only `high`/`critical` severities are broadcast.
 ### Deploy
 
 Push to `main` triggers path-scoped GitHub Actions (`.github/workflows/`). Manual: `cd sites/dist/<id>` or `cd workers/<name>` then `npx wrangler deploy` (requires `CLOUDFLARE_API_TOKEN`).
+
+Brochure sites deploy **only** via `deploy-sites.yml`. There is no separate Stockton workflow — the old `deploy-stockton-worker.yml` targeted a deleted path and risked resurrecting a second worker for `cleantruckcheckstockton.com`.

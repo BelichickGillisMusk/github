@@ -79,16 +79,23 @@ handler — the seam is one function in the generated `worker.js`.
 
 ## Sites currently in `sites.json`
 
+Full URL ↔ worker inventory (including agency workers): **`WORKER_URL_MAP.md`**.
+
 | ID | City | Domain | Theme |
 |---|---|---|---|
+| `chigbulaws` | Elk Grove | chigbulaws.com | law (navy/gold) |
 | `mobilecarbsmoketest` | San Diego | mobilecarbsmoketest.com | san-diego-amber |
 | `cleantruckcheck-roseville` | Roseville | cleantruckcheckroseville.com | sf-giants (orange/black) |
 | `cleantruckcheck-fairfield` | Fairfield | cleantruckcheckfairfield.com | default-amber |
+| `cleantruckcheck-lodi` | Lodi | cleantruckchecklodi.com | FSU |
+| `carbteststockton` | Stockton | carbteststockton.com | Stockton Heat |
 | `cleantruckcheck-stockton` | Stockton | cleantruckcheckstockton.com | default-amber |
 | `cleantruckcheck-hayward` | Hayward | cleantruckcheckhayward.com | default-amber |
 | `carb-clean-truck-check` | Statewide | carb-clean-truck-check.com | default-amber |
 | `mobilecarbtest` | Statewide | mobilecarbtest.com | default-amber |
 | `mobilesmoketest` | Statewide | mobilesmoketest.com | default-amber |
+
+**Stockton note:** only worker `cleantruckcheck-stockton` owns `cleantruckcheckstockton.com`. The old `workers/cleantruckcheckstockton` worker name is retired — do not recreate it.
 
 Several entries have `phone: "TBD"` — fill those in when you have a moment.
 
